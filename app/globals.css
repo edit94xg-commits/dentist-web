@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --font-display: var(--display);
+}
+
+:root, .theme-showcase {
+  --background: #f2f4f3; --foreground: #15211f; --card: #ffffff; --card-foreground: #15211f;
+  --primary: #15211f; --primary-foreground: #ffffff; --muted: #e4e9e7; --muted-foreground: #4a5755;
+  --accent: #0f766e; --border: #cfd8d5; --input: #7d8b88; --destructive: #b91c1c; --success: #15803d;
+  --radius-button: 0.5rem; --radius-control: 0.5rem;
+  --display: "Bricolage Grotesque Variable", sans-serif;
+  --body: "Work Sans Variable", sans-serif;
+}
+.theme-premium {
+  --background: #ffffff; --foreground: #0b1f3a; --card: #ffffff; --card-foreground: #0b1f3a;
+  --primary: #0b1f3a; --primary-foreground: #ffffff; --muted: #f5f3f0; --muted-foreground: #48566b;
+  --accent: #b9d4ee; --border: #dcd9d3; --input: #77808f;
+  --radius-button: 2px; --radius-control: 2px;
+  --display: "Cormorant Garamond", serif; --body: "Manrope Variable", sans-serif;
+}
+.theme-family {
+  --background: #ffffff; --foreground: #12344d; --card: #ffffff; --card-foreground: #12344d;
+  --primary: #0369a1; --primary-foreground: #ffffff; --muted: #e6f4fd; --muted-foreground: #44607a;
+  --accent: #7dd3fc; --border: #c5e3f6; --input: #5d87a6;
+  --radius-button: 999px; --radius-control: 0.9rem;
+  --display: "Fredoka Variable", sans-serif; --body: "Nunito Variable", sans-serif;
+}
+.theme-minimal {
+  --background: #faf6ee; --foreground: #2b2925; --card: #fffdf8; --card-foreground: #2b2925;
+  --primary: #2b2925; --primary-foreground: #faf6ee; --muted: #ece2d1; --muted-foreground: #5a544a;
+  --accent: #cbb99a; --border: #d8cdba; --input: #847a6a;
+  --radius-button: 0px; --radius-control: 0px;
+  --display: "Newsreader Variable", serif; --body: "Work Sans Variable", sans-serif;
+}
+.theme-advanced {
+  --background: #ffffff; --foreground: #101a33; --card: #ffffff; --card-foreground: #101a33;
+  --primary: #1d4ed8; --primary-foreground: #ffffff; --muted: #eef1f6; --muted-foreground: #475569;
+  --accent: #93c5fd; --border: #d5dbe5; --input: #6b7689;
+  --radius-button: 4px; --radius-control: 4px;
+  --display: "IBM Plex Sans", sans-serif; --body: "IBM Plex Sans", sans-serif;
+}
+.theme-emergency {
+  --background: #ffffff; --foreground: #142347; --card: #ffffff; --card-foreground: #142347;
+  --primary: #b91c1c; --primary-foreground: #ffffff; --muted: #fdf0ef; --muted-foreground: #46557a;
+  --accent: #fecaca; --border: #ecd5d3; --input: #7a809a;
+  --radius-button: 8px; --radius-control: 8px;
+  --display: "Archivo Variable", sans-serif; --body: "Archivo Variable", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--body); }
+  [class*="theme-"] { background: var(--background); color: var(--foreground); font-family: var(--body); }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+  section[id] { scroll-margin-top: 5rem; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
